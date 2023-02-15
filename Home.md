@@ -7,7 +7,7 @@ In one of the integration, the zip file was sent as a response. Due to the compl
 Please note, the whole process is done asynchronously. I break down into 2 step process because of the size of the data. You can change this to 1 step process and you can modify the code to get the file contents back instead of file names.
 
 ## Round 1
-Once zip file is received, it is attached to a record in table_x(here u_bd_transaction)
+Once zip file is received, it is attached to a record in table_x(here Incident)
 Script action will trigger Javascript probe to process the zip file. Attachment data sent as base64 encoded data.
 Midserver script include(java based) will get the write the file to file system, unizp and write the content in file system. Javascript probe will return the list of file names and its path.
 ## Round 2
