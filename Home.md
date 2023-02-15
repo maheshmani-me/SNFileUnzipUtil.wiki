@@ -1,4 +1,4 @@
-``# Introduction
+# Introduction
 In one of the integration, the zip file was sent as a response. Due to the complexity of data I had to parse it manually and cannot use Data source. When I searched around, cannot find any solution. So I build the below logic to unzip the file using the mid server. Initially, I thought of sending the file to Lambda and unzipping. If I have to connect, I have to use the mid server. So I did the unzipping in the mid server and sending it back. There may be lot of other way to do this, please let me know in case of any better solution.
 
  
@@ -23,12 +23,12 @@ lib.handleAttachmentsOnTable(event.parm2, event.instance);
  
 
 Script include:
+
 var UnzipUtilHelper = Class.create();
 UnzipUtilHelper.prototype = Object.extendsObject(AbstractAjaxProcessor, {
 
-    handleAttachmentsOnTable: function(table_sys_id, attachment_sys_id) {
-
-        var gr = new GlideRecord('sys_attachment');
+handleAttachmentsOnTable: function(table_sys_id, attachment_sys_id) {
+var gr = new GlideRecord('sys_attachment');
 
         if (gr.get(attachment_sys_id)) {
 
